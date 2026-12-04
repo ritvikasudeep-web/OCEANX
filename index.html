@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset=UTF-8>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#087eb4">
+    <title>OCEANX - Ocean Rescue </title>
+    <link rel="icon" type="image/png" href="icons/icon.png">
+
+    <style>
+        * {
+        box-sizing: border-box;
+        }
+   body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    background: url("./ocean.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+    header{
+        background: white;
+        padding: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+.logo{
+    font-size: 28px;
+    font-weight: bold;
+    color: 087eb4;
+    letter-spacing: 2px;
+}
+h1, h2, .logo {
+    font-family: 'Playfair Display', serif;
+}
+main{ 
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 15px;
+}
+.panel {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(6px);
+    padding: 22px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px #cbdfea;
+}
+h1{
+    color: 087eb4;
+}
+h2{ 
+    color: #12678d;
+}
+p{
+    line-height: 1.6;
+}
+button{
+    background: #087eb4;
+color: white;
+border: none;
+padding: 13px 20 px;
+border-radius: 10px;
+font-size: 15px;
+font-weight: bold;
+cursor: pointer;
+margin: 4px;
+}
+button:hover{
+    background: 05628e;
+}
+.screen{
+    display: none;
+}
+.screen.active{
+    display: block;
+}
+.science-grid{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+}
+.fact{
+    background: #eef8fc;
+    border: 1px solid #d8edf6;
+    padding: 13px;
+    border-radius: 10px;
+}
+.fact strong{
+    color: #087eb4;
+}
+#ocean{
+    display: grid;
+    grid-template-columns: repeat(8,1fr);
+    grid-template-rows: repeat(5, 48px);
+    gap: 3px;
+    background: #b6e5f7;
+    padding: 7px;
+    border-radius: 12px;
+}
+.cell{
+    background: #65bde2;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+}
+.cell:nth-child(odd){
+    background: #78c9e9;
+}
+.stats{
+    display: flex;
+    gap: 8px;
+    margin: 15px 0;
+}
+.stat{
+    flex: 1;
+    background: #eaf6fc;
+    padding: 12px;
+    text-align: center;
+    border-radius: 10px;
+}
+.stat strong{
+    display: block;
+    font-size: 22px;
+    color: #087eb4;
+}
+.controls{
+    display: grid;
+    grid-template-columns: repeat(3,60px);
+    justify-content: center;
+    gap: 5px;
+    margin: 18px;
+}
+.controls button{
+    height: 52px;
+    font-size: 22px;
+    padding: 5px;
+    margin: 0;
+}
+#message{
+    text-align: center;
+    color: 087eb4;
+    font-weight: bold;
+}
+.bar{
+    background: #dcecf4;
+height: 12px;
+border-radius: 10px;
+overflow: hidden;
+}
+#progress{
+    background: #13a4c8;
+    width: 0%;
+    height: 100%;
+}
+@media(max-width:600px){
+    .science-grid{
+        grid-template-columns: 1fr;
+    }
+    #ocean {
+        grid-template-rows: repeat(5, 40px);
+    }
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 80, 130, 0.18);
+    pointer-events: none;
+    z-index: -1;
+}
+/* Tablet and mobile support */
+@media (max-width: 900px) {
+    .panel {
+        width: 92%;
+        margin: 16px auto;
+        padding: 20px;
+    }
+
+    button {
+        min-height: 48px;
+        padding: 14px 20px;
+        font-size: 16px;
+        touch-action: manipulation;
+        user-select: none;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .science-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 26px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div>
+            <div class="logo">OCEANX</div>
+            <small>OIL SPILL RESCUE SIMULATOR</small>
+        </div>
+        <small> SCIENCE ● TECHNOLOGY ● OCEANS</small>
+    </header>
+
+    <main>
+
+        <!--HOME SCREEN-->
+        <section id="home" class="screen active">
+
+            <div class="panel">
+                <h1> Save the Ocean!</h1>
+
+                <p>
+                    An oil spill has been detected!
+                    Take control of our experimental cleanup boat
+                    and help protect the ocean.
+                </p>
+
+                <h2>Your Mission</h2>
+                <p>
+                    Navigate the ocean, collect oil patches
+                    and discover the science behind our invention.
+                </p>
+
+                <button onclick="startGame()">
+                    START RESCUE MISSION →
+                </button>
+                <button onclick="showScreen('science')">OPEN SCIENCE LAB 🔬</button>
+            </div>
+
+            <div class=panel>
+                <h2> 🔬 Science Behind the Mission</h2>
+
+                <p>
+                    Discover the scientific concept behind OCEANX.
+                </p>
+                <div class="science-grid" id="homeFacts"></div>
+            </DIV>
+        </section>
+
+        <!--GAME SCREEN-->
+        <section id="game" class="screen">
+            <div class="panel">
+                <h2> 🌊 Rescue Mission</h2>
+
+                <p>
+                    Use the arrows to move your boat
+                    over the oil patches.
+                </p>
+
+                <div class="stats">
+                    <div class="stat">
+                        TIME
+                        <strong id="time">45</strong>
+                    </div>
+
+                    <div class="stat">
+                        COLLECTED
+                        <strong id="score">0</strong>
+                    </div>
+                    <div class="stat">
+                        REMAINING
+                        <strong id="remaining">6</strong>
+                    </div>
+                </div>
+                <div id="ocean"></div>
+                <div class="controls">
+                    <span></span>
+                    <button onclick="move(0,-1)">↑</button>
+                    <span></span>
+                    <button onclick="move(-1,0)">←</button>
+                    <button onclick="move(0,0)">●</button>
+                    <button onclick="move (1,0)">→</button>
+
+                    <span></span>
+                    <button onclick="move(0,1)">↓</button>
+                    <span></span>
+                </div>
+
+                <div class="bar">
+                    <div id="progress"></div>
+                </div>
+                <p id="message">Find the oil patches</p>
+            </div>        
+            <div class="panel">
+                <h2>🔬 Science Behind the Mission</h2>
+                <div class="science-grid" id="gameFacts"></div>
+            </div>
+        </section>
+
+        <!--SCIENCE LABAROTARY-->
+        <section id="science" class="screen">
+            <div class="panel">
+                <h1>🔬 OCEANX Science Labarotary</h1>
+                <p> Explore the research, scientific principles and experiments 
+                    behind our oil-spill rescue boat.
+                </p>
+                <button onclick="showScreen ('home')">← BACK HOME</button>
+            </div>
+
+            <div class="panel">
+                <h2>1. The Problem: Oil Spills</h2>
+                <p> Oil spills causes lots of damage to the marine biota. Some damages include:
+                    - Blockage of sunlight: Oil floats and creates a dark layer on the ocean. This
+                    blockes the sun, killing underwater plants that need to grow.
+                    - Suffocation of the ocean: As bacteria try to eat the oil, they use up the oxygen 
+                in the water, leaving fish unable to breathe. </p>
+                </div>
+
+                <div class="panel">
+                    <h2> 2. The Science Behind It</h2>
+                    <p> - Density: Oil is lighter (less dense) than seawater, which is why it 
+                        floats on top. This makes it easy to target at the surface.
+                        - Bouyancy: Objects float when they push away enough water to support 
+                        their weight. Trapped air inside our invention keeps it bouyant.
+                     Some types of polyurethane foam can be hydrophobic (repel water) and 
+                     oleophilic (attract oil). These properties allow the foam to collect oil while 
+                     limiting water absorption. The effectiveness depends on the type of foam used, 
+                     which is why testing its absorbency is important.
+                    </p>
+                </div>
+
+                <div class="panel">
+                    <h2> 3. Our Invention: OCEANX </h2>
+                    <p> Our invention is a boat designed to remove oil from ocean surfaces. 
+                    It uses recycled plastic bottles for buoyancy and polyurethane (PU) to
+                    absorb oil. As the boat moves across the water, the PU collects oil from 
+                    the surface. For our prototype, we use cotton to represent the polyurethane. 
+                    After cleaning, the boat is retrieved and reused. For large-scale operations, 
+                    we would use durable, reusable and marine-safe materials to minimise 
+                    environmental harm.</p>
+                </div>
+
+                <div class="panel">
+                <h2> 5. The Conclusion </h2>
+                <p>Through this project, we learned how polyurethane can help absorb oil 
+                from water and how our invention could help reduce ocean pollution. Our prototype 
+                demonstrates the basic concept using cotton to represent polyurethane. In the 
+                future, we would improve its efficiency, use more sustainable materials and 
+                develop it for larger-scale oil spills. </p>
+                </div>
+        </section>
+
+        <!--RESULTS SCREEN-->
+        <section id="results" class="screen">
+            <div class="panel">
+                <h1>Mission Complete!</h1>
+                <h2>Your Results</h2>
+                <div class="stats">
+                    
+<div class="stat">
+    OIL COLLECTED
+    <strong id="finalScore">0 / 6</strong>
+</div>
+
+<div class="stat">
+    COLLECTION RATE
+    <strong id="rate">0%</strong>
+</div>
+
+                </div>
+                <p id="resultText"></p>
+                <button onclick="startGame()">
+                    PLAY AGAIN
+                </button>
+                <button onclick="showScreen('home')">
+                    HOME 
+                </button>
+            </div>
+            <div class="panel">
+                <h2>What Did You Learn?</h2>
+                <p>
+                    Our invention combines absorbent materials
+                    and bouyancy to help collect oil from
+                    the ocean's surface.
+                </p>
+            </div>
+        </section>
+    </main>
+<script>
+function showScreen(screenName) {
+  document.querySelectorAll(".screen").forEach(function(screen) {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(screenName).classList.add("active");
+}
+
+function drawOcean() {
+  ocean.innerHTML = "";
+
+  for (let i = 0; i < 40; i++) {
+    const cell = document.createElement("div");
+    cell.className = "cell";
+
+    if (i === boatPosition) {
+      cell.textContent = "🚤";
+    } else if (oilPatches.includes(i)) {
+      cell.textContent = "🛢️";
+    } else {
+      cell.textContent = "🌊";
+    }
+
+    ocean.appendChild(cell);
+  }
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("remaining").textContent = oilPatches.length;
+}
+
+function move(dx, dy) {
+  const x = boatPosition % 8;
+  const y = Math.floor(boatPosition / 8);
+
+  const newX = x + dx;
+  const newY = y + dy;
+
+  if (newX < 0 || newX > 7 || newY < 0 || newY > 4) {
+    return;
+  }
+
+  boatPosition = newY * 8 + newX;
+
+  if (oilPatches.includes(boatPosition)) {
+    oilPatches = oilPatches.filter(function(patch) {
+      return patch !== boatPosition;
+    });
+
+    score++;
+    document.getElementById("message").textContent =
+      "Oil patch collected! Great work!";
+  }
+
+  drawOcean();
+
+  if (oilPatches.length === 0) {
+    finishGame();
+  }
+}
+
+let timeLeft = 45;
+let timerInterval;
+let boatPosition = 18;
+let oilPatches = [];
+
+function startGame() {
+  showScreen("game");
+
+  oilPatches = [3, 9, 14, 25, 31, 38];
+  score = 0;
+  timeLeft = 45;
+
+  document.getElementById("time").textContent = timeLeft;
+  document.getElementById("message").textContent =
+    "Find the oil patches!";
+
+  drawOcean();
+
+  clearInterval(timerInterval);
+
+  timerInterval = setInterval(function() {
+    timeLeft--;
+
+    document.getElementById("time").textContent = timeLeft;
+
+    if (timeLeft <= 0) {
+      finishGame();
+    }
+  }, 1000);
+}
+
+function finishGame() {
+  clearInterval(timerInterval);
+
+  showScreen("results");
+
+  document.getElementById("finalScore").textContent =
+    score + " / 6";
+
+  document.getElementById("rate").textContent =
+    Math.round((score / 6) * 100) + "%";
+
+  document.getElementById("resultText").textContent =
+    "You collected " + score +
+    " out of 6 oil patches. Great effort!";
+}
+
+const scienceFacts = [
+  {
+    title: "Density",
+    text: "Oil is generally less dense than seawater, so it floats on the surface."
+  },
+  {
+    title: "Buoyancy",
+    text: "Buoyancy helps objects such as our boat float on water."
+  },
+  {
+    title: "Absorption",
+    text: "Absorbent materials can take in liquids through their structure."
+  }
+];
+
+function loadFacts(elementId) {
+  const container = document.getElementById(elementId);
+
+  container.innerHTML = "";
+
+  scienceFacts.forEach(function(fact) {
+    container.innerHTML +=
+      '<div class="fact"><strong>' + fact.title +
+      '</strong><p>' + fact.text + '</p></div>';
+  });
+}
+
+loadFacts("homeFacts");
+loadFacts("gameFacts");
+drawOcean();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => console.log("OCEANX Service Worker Registered!"))
+            .catch(error => console.log("Service Worker Error:", error));
+    });
+}
+</script>
+</body>
+</html>
